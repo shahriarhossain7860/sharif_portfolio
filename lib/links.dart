@@ -13,6 +13,6 @@ Future<void> openLink(String url) async {
 /// On Flutter web, assets are served under `assets/`, so the CV lives at
 /// `assets/assets/cv/...` next to index.html.
 Future<void> downloadCv() async {
-  final uri = Uri.base.resolve('assets/$cvAsset');
+  final uri = Uri.base.resolve('assets/$cvAsset?v=2');
   await launchUrl(uri, webOnlyWindowName: '_blank');
 }
