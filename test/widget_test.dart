@@ -18,18 +18,30 @@ void main() {
     await tester.pumpWidget(const PortfolioApp());
     await tester.pump(const Duration(milliseconds: 200));
 
-    // Verify immediate opening 2+ Years Experience intro overlay
+    // Verify immediate opening 2+ Years Experience intro overlay + 5 Live Apps & 1 pub.dev Package
     expect(find.text('YEARS'), findsOneWidget);
     expect(find.text('EXPERIENCE IN FLUTTER & FLAME'), findsOneWidget);
+    expect(find.text('5 Live Apps'), findsWidgets);
+    expect(find.text('1 pub.dev Package'), findsOneWidget);
 
     // Let intro finish cleanly (~2.3s)
     await tester.pump(const Duration(milliseconds: 2400));
     await tester.pump(const Duration(milliseconds: 500));
 
-    // Hero content & 2+ years experience badge + KPIs
+    // Hero content & 2+ years experience badge + floating badges + KPIs
     expect(find.textContaining('2+ YEARS EXPERIENCE'), findsOneWidget);
     expect(find.text('Sharif Shahriar'), findsOneWidget);
     expect(find.text('Hossain.'), findsOneWidget);
+    expect(find.text('1 Package'), findsOneWidget);
+    expect(find.text('pub.dev Package'), findsOneWidget);
+
+    // Open-Source Packages section from updated CV
+    expect(find.text('Packages'), findsOneWidget);
+    expect(find.text('realtime_orchestrator_flutter'), findsOneWidget);
+    expect(find.text('flutter pub add realtime_orchestrator_flutter'),
+        findsOneWidget);
+    expect(find.text('View on pub.dev'), findsOneWidget);
+    expect(find.text('GitHub Repo'), findsOneWidget);
 
     // Experience roles from updated CV
     expect(find.text('Focus IT Farm'), findsWidgets);
@@ -94,5 +106,7 @@ void main() {
 
     expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
     expect(find.text('Babol Bird Shoter'), findsOneWidget);
+    expect(find.text('realtime_orchestrator_flutter'), findsOneWidget);
+    expect(find.text('1 Package'), findsOneWidget);
   });
 }

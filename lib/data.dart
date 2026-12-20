@@ -21,6 +21,7 @@ const addressDisplay = 'Merul Badda, Dhaka, Bangladesh';
 const roleTickerItems = <String>[
   'Flutter Mobile App Developer',
   'Flame 2D Game Developer',
+  'Open-Source Package Author',
   'Android & iOS Store Publisher',
   'Riverpod & REST API Specialist',
 ];
@@ -28,7 +29,8 @@ const roleTickerItems = <String>[
 const heroIntro =
     'Flutter-focused mobile app & game developer with 2 years of hands-on '
     'experience building clean, responsive user interfaces, integrating REST '
-    'APIs, and shipping 5 live apps to Google Play and the App Store.';
+    'APIs, shipping 5 live apps to Google Play & the App Store, and publishing '
+    'open-source Flutter packages on pub.dev.';
 
 class StatMetric {
   const StatMetric({
@@ -60,21 +62,28 @@ const heroStats = <StatMetric>[
   StatMetric(
     target: 5,
     suffix: '',
-    label: 'Published Apps',
+    label: 'Live Apps',
     sublabel: 'Google Play & App Store',
     accent: Palette.teal,
+  ),
+  StatMetric(
+    target: 1,
+    suffix: '',
+    label: 'pub.dev Package',
+    sublabel: 'Open Source · MIT',
+    accent: Color(0xFF818CF8),
   ),
   StatMetric(
     target: 3,
     suffix: '',
     label: 'Engineering Roles',
-    sublabel: 'Local & South Korea Remote',
+    sublabel: 'Local & Korea Remote',
     accent: Palette.cyan,
   ),
   StatMetric(
     target: 2520,
     suffix: '',
-    label: 'Levels Architected',
+    label: 'Game Levels',
     sublabel: 'Babol Bird Shoter Plan',
     accent: Palette.emerald,
   ),
@@ -413,6 +422,66 @@ const projects = <Project>[
 ];
 
 // ---------------------------------------------------------------------------
+// Open-Source Packages (published on pub.dev)
+// ---------------------------------------------------------------------------
+class PublishedPackage {
+  const PublishedPackage({
+    required this.name,
+    required this.subtitle,
+    required this.version,
+    required this.license,
+    required this.installCommand,
+    required this.monorepoModules,
+    required this.highlights,
+    required this.tags,
+    required this.pubDevUrl,
+    required this.githubUrl,
+    required this.accent,
+  });
+
+  final String name;
+  final String subtitle;
+  final String version;
+  final String license;
+  final String installCommand;
+  final List<String> monorepoModules;
+  final List<(String title, String detail)> highlights;
+  final List<String> tags;
+  final String pubDevUrl;
+  final String githubUrl;
+  final Color accent;
+}
+
+const packages = <PublishedPackage>[
+  PublishedPackage(
+    name: 'realtime_orchestrator_flutter',
+    subtitle: 'Flutter Package · WebSocket & Socket.IO Client Orchestration',
+    version: 'v0.1.0',
+    license: 'MIT',
+    installCommand: 'flutter pub add realtime_orchestrator_flutter',
+    monorepoModules: ['core', 'websocket', 'socket_io', 'flutter'],
+    highlights: [
+      (
+        'Package Suite',
+        'Published realtime_orchestrator and realtime_orchestrator_flutter v0.1.0 to pub.dev under the MIT license, from a monorepo of four packages: core, websocket, socket_io, and flutter.'
+      ),
+      (
+        'Flutter Integration',
+        'Built widgets such as RealtimeClientScope and connection, health, recovery, and typed event builders, plus a lifecycle observer and a network restoration bridge.'
+      ),
+      (
+        'Diagnostics',
+        'Added a developer overlay showing connection status, RTT, queue depth, pending requests, retries, and TX/RX counters.'
+      ),
+    ],
+    tags: ['Dart', 'Flutter', 'WebSocket', 'Socket.IO', 'MIT', 'Monorepo'],
+    pubDevUrl: 'https://pub.dev/packages/realtime_orchestrator_flutter',
+    githubUrl: 'https://github.com/shahriarhossain7860/realtime_orchastretor',
+    accent: Color(0xFF818CF8),
+  ),
+];
+
+// ---------------------------------------------------------------------------
 // Tech & Skills (all 5 CV groups + marquee stack)
 // ---------------------------------------------------------------------------
 const marqueeSkills = <String>[
@@ -420,6 +489,9 @@ const marqueeSkills = <String>[
   'Dart',
   'Flame Engine',
   'Riverpod',
+  'WebSocket',
+  'Socket.IO',
+  'pub.dev',
   'Firebase',
   'RESTful APIs',
   'State Management',

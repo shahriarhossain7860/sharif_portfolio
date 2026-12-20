@@ -160,6 +160,10 @@ class _PortfolioPageState extends State<PortfolioPage> {
                           key: _keys[SectionId.projects],
                           scrollListenable: _scrollOffset,
                         ),
+                        PackagesSection(
+                          key: _keys[SectionId.packages],
+                          scrollListenable: _scrollOffset,
+                        ),
                         SkillsSection(
                           key: _keys[SectionId.skills],
                           scrollListenable: _scrollOffset,

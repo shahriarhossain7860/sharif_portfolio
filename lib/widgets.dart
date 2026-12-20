@@ -3,13 +3,22 @@ import 'package:flutter/material.dart';
 import 'animations.dart';
 import 'theme.dart';
 
-enum SectionId { about, experience, projects, skills, education, contact }
+enum SectionId {
+  about,
+  experience,
+  projects,
+  packages,
+  skills,
+  education,
+  contact
+}
 
 extension SectionLabel on SectionId {
   String get label => switch (this) {
         SectionId.about => 'About',
         SectionId.experience => 'Experience',
         SectionId.projects => 'Projects',
+        SectionId.packages => 'Packages',
         SectionId.skills => 'Skills',
         SectionId.education => 'Education',
         SectionId.contact => 'Contact',
@@ -19,9 +28,10 @@ extension SectionLabel on SectionId {
         SectionId.about => '01',
         SectionId.experience => '02',
         SectionId.projects => '03',
-        SectionId.skills => '04',
-        SectionId.education => '05',
-        SectionId.contact => '06',
+        SectionId.packages => '04',
+        SectionId.skills => '05',
+        SectionId.education => '06',
+        SectionId.contact => '07',
       };
 }
 

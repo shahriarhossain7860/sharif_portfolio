@@ -32,7 +32,7 @@ class NavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final wide = width >= 1100;
+    final wide = width >= 1140;
 
     return ClipRect(
       child: BackdropFilter(
@@ -696,7 +696,7 @@ class _HeroPhoneShowcase extends StatelessWidget {
               // Floating badge top-left: 2+ Years Experience
               Positioned(
                 left: compact ? -14 : -34,
-                top: 46,
+                top: 34,
                 child: FloatingBob(
                   amplitude: 6,
                   duration: const Duration(milliseconds: 3200),
@@ -744,13 +744,13 @@ class _HeroPhoneShowcase extends StatelessWidget {
                   ),
                 ),
               ),
-              // Floating badge bottom-right: 5 Store Apps
+              // Floating badge mid-right: 5 Live Apps
               Positioned(
                 right: compact ? -14 : -34,
-                bottom: 84,
+                top: compact ? 156 : 212,
                 child: FloatingBob(
                   amplitude: 7,
-                  phaseOffset: 0.5,
+                  phaseOffset: 0.35,
                   duration: const Duration(milliseconds: 3600),
                   child: GlassContainer(
                     borderRadius: 16,
@@ -792,6 +792,59 @@ class _HeroPhoneShowcase extends StatelessWidget {
                   ),
                 ),
               ),
+              // Floating badge lower-left: 1 pub.dev Package
+              Positioned(
+                left: compact ? -14 : -34,
+                bottom: compact ? 92 : 104,
+                child: FloatingBob(
+                  amplitude: 6,
+                  phaseOffset: 0.7,
+                  duration: const Duration(milliseconds: 3900),
+                  child: GlassContainer(
+                    borderRadius: 16,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
+                    borderColor:
+                        const Color(0xFF818CF8).withValues(alpha: 0.55),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(7),
+                          decoration: BoxDecoration(
+                            color:
+                                const Color(0xFF818CF8).withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(
+                            Icons.inventory_2_rounded,
+                            color: Color(0xFFA5B4FC),
+                            size: 18,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '1 Package',
+                              style: AppText.display(16, ls: -0.3),
+                            ),
+                            Text(
+                              'pub.dev · MIT',
+                              style: AppText.mono(
+                                10.5,
+                                color: const Color(0xFFA5B4FC),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -808,8 +861,8 @@ class _HeroStatsStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width;
-    final cols = w >= 920 ? 4 : (w >= 540 ? 2 : 1);
-    const gap = 16.0;
+    final cols = w >= 1060 ? 5 : (w >= 640 ? 3 : (w >= 460 ? 2 : 1));
+    const gap = 14.0;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -824,7 +877,8 @@ class _HeroStatsStrip extends StatelessWidget {
                 child: _StatCard(
                   metric: heroStats[i],
                   active: active,
-                  delay: Duration(milliseconds: i * 130),
+                  compact: cols >= 5,
+                  delay: Duration(milliseconds: i * 115),
                 ),
               ),
           ],
@@ -839,18 +893,23 @@ class _StatCard extends StatelessWidget {
     required this.metric,
     required this.active,
     required this.delay,
+    this.compact = false,
   });
 
   final StatMetric metric;
   final bool active;
   final Duration delay;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     return HoverLiftCard(
       accent: metric.accent,
       borderRadius: 18,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      padding: EdgeInsets.symmetric(
+        horizontal: compact ? 16 : 20,
+        vertical: compact ? 18 : 20,
+      ),
       child: Stack(
         children: [
           Column(
@@ -864,7 +923,7 @@ class _StatCard extends StatelessWidget {
                     active: active,
                     delay: delay,
                     style: AppText.display(
-                      36,
+                      compact ? 32 : 36,
                       color: metric.highlight ? Palette.amberLight : Palette.ink,
                       ls: -1.0,
                     ),
@@ -1813,6 +1872,355 @@ class _ProjectArtPainter extends CustomPainter {
 }
 
 // ===========================================================================
+// Open-Source Packages Section (pub.dev + GitHub + Interactive Install Bar)
+// ===========================================================================
+class PackagesSection extends StatelessWidget {
+  const PackagesSection({super.key, this.scrollListenable});
+
+  final Listenable? scrollListenable;
+
+  @override
+  Widget build(BuildContext context) {
+    return SectionShell(
+      eyebrow: '04 / Open-Source Packages',
+      title: 'Published on pub.dev.',
+      intro:
+          'Open-source Dart & Flutter tooling engineered for resilient '
+          'real-time communication, clean architecture, and developer '
+          'observability.',
+      scrollListenable: scrollListenable,
+      child: Column(
+        children: [
+          for (var i = 0; i < packages.length; i++)
+            ScrollReveal(
+              scrollListenable: scrollListenable,
+              delay: Duration(milliseconds: i * 100),
+              child: Padding(
+                padding:
+                    EdgeInsets.only(bottom: i == packages.length - 1 ? 0 : 24),
+                child: _PackageShowcaseCard(pkg: packages[i]),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PackageShowcaseCard extends StatelessWidget {
+  const _PackageShowcaseCard({required this.pkg});
+
+  final PublishedPackage pkg;
+
+  void _copyInstall(BuildContext context) {
+    Clipboard.setData(ClipboardData(text: pkg.installCommand));
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        width: 310,
+        backgroundColor: Palette.surfaceHover,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: pkg.accent.withValues(alpha: 0.6)),
+        ),
+        content: Row(
+          children: [
+            const Icon(Icons.check_circle_rounded,
+                color: Palette.emerald, size: 18),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'Copied pub add command',
+                style: AppText.ui(13.5, color: Palette.ink),
+              ),
+            ),
+          ],
+        ),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+
+    final visualBanner = Container(
+      constraints: BoxConstraints(minHeight: wide ? 340 : 210),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color(0xFF171A3E),
+            Color(0xFF2E2A72),
+            Color(0xFF0E4D64),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: RealtimeSignalCanvas(accent: pkg.accent),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(26),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 11, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.34),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: Palette.cyan.withValues(alpha: 0.45),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const PulsingBeacon(color: Palette.emerald, size: 6.5),
+                          const SizedBox(width: 7),
+                          Text(
+                            'PUB.DEV · ${pkg.version.toUpperCase()}',
+                            style: AppText.mono(
+                              11,
+                              color: Colors.white,
+                              w: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        '${pkg.license} LICENSE',
+                        style: AppText.mono(
+                          10.5,
+                          color: Colors.white,
+                          w: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 28),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'FLUTTER & DART PACKAGE',
+                      style: AppText.mono(
+                        11,
+                        color: Colors.white.withValues(alpha: 0.78),
+                        ls: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      pkg.name,
+                      style: AppText.mono(
+                        wide ? 23 : 18,
+                        color: Colors.white,
+                        w: FontWeight.w700,
+                        ls: -0.3,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      pkg.subtitle,
+                      style: AppText.ui(
+                        14.5,
+                        color: Colors.white.withValues(alpha: 0.88),
+                        w: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Text(
+                      'MONOREPO SUITE (4 PACKAGES)',
+                      style: AppText.mono(
+                        10,
+                        color: Palette.cyan.withValues(alpha: 0.9),
+                        ls: 1.4,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final mod in pkg.monorepoModules)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.32),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.2),
+                              ),
+                            ),
+                            child: Text(
+                              mod,
+                              style: AppText.mono(11.5, color: Colors.white),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final detailsPane = Padding(
+      padding: EdgeInsets.all(wide ? 28 : 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Interactive copyable pub add terminal bar
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: Palette.bg,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: pkg.accent.withValues(alpha: 0.4)),
+            ),
+            child: Row(
+              children: [
+                Text('\$ ', style: AppText.mono(13, color: Palette.emerald)),
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Text(
+                      pkg.installCommand,
+                      style: AppText.mono(13, color: Palette.ink),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                IconButton(
+                  tooltip: 'Copy install command',
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => _copyInstall(context),
+                  icon: Icon(Icons.copy_rounded, size: 17, color: pkg.accent),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          for (final h in pkg.highlights)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 13),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 7, right: 10),
+                    child: Container(
+                      width: 6,
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: pkg.accent,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: RichText(
+                      text: TextSpan(
+                        style: AppText.body(14.8),
+                        children: [
+                          TextSpan(
+                            text: '${h.$1}: ',
+                            style: AppText.ui(14.8,
+                                color: Palette.ink, w: FontWeight.w700),
+                          ),
+                          TextSpan(text: h.$2),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final tag in pkg.tags)
+                TagChip(tag, accent: pkg.accent, compact: true),
+            ],
+          ),
+          const SizedBox(height: 22),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              GradientCtaButton(
+                label: 'View on pub.dev',
+                icon: Icons.inventory_2_rounded,
+                onPressed: () => openLink(pkg.pubDevUrl),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => openLink(pkg.githubUrl),
+                style: OutlinedButton.styleFrom(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+                  foregroundColor: Palette.ink,
+                  side: BorderSide(color: pkg.accent.withValues(alpha: 0.55)),
+                ),
+                icon: Icon(Icons.code_rounded, size: 18, color: pkg.accent),
+                label: const Text('GitHub Repo'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    return HoverLiftCard(
+      accent: pkg.accent,
+      borderRadius: 24,
+      child: wide
+          ? IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(flex: 5, child: visualBanner),
+                  Expanded(flex: 6, child: detailsPane),
+                ],
+              ),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [visualBanner, detailsPane],
+            ),
+    );
+  }
+}
+
+// ===========================================================================
 // Skills Section (Infinite Animated Marquee + 5 Categorized Bento Cards)
 // ===========================================================================
 class SkillsSection extends StatelessWidget {
@@ -1827,11 +2235,13 @@ class SkillsSection extends StatelessWidget {
     const gap = 20.0;
 
     return SectionShell(
-      eyebrow: '04 / Tech & Skills',
+      eyebrow: '05 / Tech & Skills',
       title: 'Tools, Frameworks & Craft.',
       intro:
           'Hover the live ribbon to pause, or explore my full technical stack '
-          'across mobile apps, 2D games, APIs, and team delivery.',
+          'across mobile apps, 2D games, open-source packages, APIs, and team '
+          'delivery.',
+      background: Palette.bgElevated,
       scrollListenable: scrollListenable,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1934,9 +2344,8 @@ class EducationSection extends StatelessWidget {
     const gap = 20.0;
 
     return SectionShell(
-      eyebrow: '05 / Education & Certificates',
+      eyebrow: '06 / Education & Certificates',
       title: 'Academic Foundation & Certification.',
-      background: Palette.bgElevated,
       scrollListenable: scrollListenable,
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -2083,11 +2492,12 @@ class ContactSection extends StatelessWidget {
     const gap = 16.0;
 
     return SectionShell(
-      eyebrow: '06 / Contact',
+      eyebrow: '07 / Contact',
       title: 'Let\'s Build Your Next Mobile App.',
       intro:
           'Open to impactful Flutter & Flame opportunities, product builds, '
           'and remote collaborations. Reach out directly below.',
+      background: Palette.bgElevated,
       scrollListenable: scrollListenable,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -199,8 +199,13 @@ class _ExperienceIntroOverlayState extends State<ExperienceIntroOverlay>
                                     children: const [
                                       _IntroPill(
                                         icon: Icons.phone_android_rounded,
-                                        label: '5 Published Apps',
+                                        label: '5 Live Apps',
                                         color: Palette.teal,
+                                      ),
+                                      _IntroPill(
+                                        icon: Icons.inventory_2_rounded,
+                                        label: '1 pub.dev Package',
+                                        color: Color(0xFF818CF8),
                                       ),
                                       _IntroPill(
                                         icon: Icons.sports_esports_rounded,
@@ -1418,4 +1423,143 @@ class _FloatingBobState extends State<FloatingBob>
       },
     );
   }
+}
+
+// ===========================================================================
+// 12. Animated Real-Time Signal Mesh Visual (for Open-Source Packages banner)
+// ===========================================================================
+class RealtimeSignalCanvas extends StatefulWidget {
+  const RealtimeSignalCanvas({
+    super.key,
+    this.accent = const Color(0xFF818CF8),
+  });
+
+  final Color accent;
+
+  @override
+  State<RealtimeSignalCanvas> createState() => _RealtimeSignalCanvasState();
+}
+
+class _RealtimeSignalCanvasState extends State<RealtimeSignalCanvas>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 3600),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final disabled = MediaQuery.of(context).disableAnimations;
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _ctrl,
+        builder: (context, _) {
+          return CustomPaint(
+            painter: _RealtimeSignalPainter(
+              progress: disabled ? 0.35 : _ctrl.value,
+              accent: widget.accent,
+            ),
+            size: Size.infinite,
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _RealtimeSignalPainter extends CustomPainter {
+  _RealtimeSignalPainter({
+    required this.progress,
+    required this.accent,
+  });
+
+  final double progress;
+  final Color accent;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final nodes = <Offset>[
+      Offset(size.width * 0.66, size.height * 0.22),
+      Offset(size.width * 0.86, size.height * 0.32),
+      Offset(size.width * 0.74, size.height * 0.64),
+      Offset(size.width * 0.92, size.height * 0.74),
+    ];
+
+    final edges = <(int, int)>[
+      (0, 1),
+      (0, 2),
+      (1, 2),
+      (1, 3),
+      (2, 3),
+    ];
+
+    final linePaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.16)
+      ..strokeWidth = 1.4
+      ..style = PaintingStyle.stroke;
+
+    for (var i = 0; i < edges.length; i++) {
+      final a = nodes[edges[i].$1];
+      final b = nodes[edges[i].$2];
+      canvas.drawLine(a, b, linePaint);
+
+      // Animated traveling signal packet dot along each edge
+      final t = (progress + i * 0.21) % 1.0;
+      final packet = Offset.lerp(a, b, t)!;
+      canvas.drawCircle(
+        packet,
+        6,
+        Paint()
+          ..color = Palette.cyan.withValues(alpha: 0.32)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+      );
+      canvas.drawCircle(
+        packet,
+        2.8,
+        Paint()..color = Colors.white.withValues(alpha: 0.92),
+      );
+    }
+
+    // Pulsing concentric rings on primary hub node
+    final hub = nodes[1];
+    final pulse = progress;
+    canvas.drawCircle(
+      hub,
+      14 + 34 * pulse,
+      Paint()
+        ..color = Colors.white.withValues(alpha: (1 - pulse) * 0.24)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4,
+    );
+
+    // Draw nodes
+    for (final n in nodes) {
+      canvas.drawCircle(
+        n,
+        9,
+        Paint()..color = accent.withValues(alpha: 0.28),
+      );
+      canvas.drawCircle(
+        n,
+        4.5,
+        Paint()..color = Colors.white.withValues(alpha: 0.9),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RealtimeSignalPainter old) =>
+      old.progress != progress || old.accent != accent;
 }
