@@ -454,16 +454,16 @@ class PublishedPackage {
 
 const packages = <PublishedPackage>[
   PublishedPackage(
-    name: 'realtime_orchestrator_flutter',
-    subtitle: 'Flutter Package · WebSocket & Socket.IO Client Orchestration',
-    version: 'v0.1.0',
+    name: 'realtime_orchestrator',
+    subtitle: 'Dart & Flutter Package · WebSocket & Socket.IO Client Orchestration',
+    version: 'v0.1.1',
     license: 'MIT',
-    installCommand: 'flutter pub add realtime_orchestrator_flutter',
+    installCommand: 'flutter pub add realtime_orchestrator',
     monorepoModules: ['core', 'websocket', 'socket_io', 'flutter'],
     highlights: [
       (
         'Package Suite',
-        'Published realtime_orchestrator and realtime_orchestrator_flutter v0.1.0 to pub.dev under the MIT license, from a monorepo of four packages: core, websocket, socket_io, and flutter.'
+        'Published realtime_orchestrator and realtime_orchestrator_flutter to pub.dev under the MIT license, from a monorepo of four packages: core, websocket, socket_io, and flutter.'
       ),
       (
         'Flutter Integration',
@@ -475,7 +475,7 @@ const packages = <PublishedPackage>[
       ),
     ],
     tags: ['Dart', 'Flutter', 'WebSocket', 'Socket.IO', 'MIT', 'Monorepo'],
-    pubDevUrl: 'https://pub.dev/packages/realtime_orchestrator_flutter',
+    pubDevUrl: 'https://pub.dev/packages/realtime_orchestrator/versions/0.1.1',
     githubUrl: 'https://github.com/shahriarhossain7860/realtime_orchastretor',
     accent: Color(0xFF818CF8),
   ),

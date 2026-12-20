@@ -37,9 +37,8 @@ void main() {
 
     // Open-Source Packages section from updated CV
     expect(find.text('Packages'), findsOneWidget);
-    expect(find.text('realtime_orchestrator_flutter'), findsOneWidget);
-    expect(find.text('flutter pub add realtime_orchestrator_flutter'),
-        findsOneWidget);
+    expect(find.text('realtime_orchestrator'), findsOneWidget);
+    expect(find.text('flutter pub add realtime_orchestrator'), findsOneWidget);
     expect(find.text('View on pub.dev'), findsOneWidget);
     expect(find.text('GitHub Repo'), findsOneWidget);
 
@@ -106,7 +105,7 @@ void main() {
 
     expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
     expect(find.text('Babol Bird Shoter'), findsOneWidget);
-    expect(find.text('realtime_orchestrator_flutter'), findsOneWidget);
+    expect(find.text('realtime_orchestrator'), findsOneWidget);
     expect(find.text('1 Package'), findsOneWidget);
   });
 }
