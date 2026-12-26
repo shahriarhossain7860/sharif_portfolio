@@ -445,53 +445,57 @@ class HeroSection extends StatelessWidget {
           child: Text(heroIntro, style: AppText.body(wide ? 17.5 : 16)),
         ),
         const SizedBox(height: 30),
-        Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            GradientCtaButton(
-              label: 'Explore Projects',
-              icon: Icons.arrow_downward_rounded,
-              onPressed: onProjects,
-            ),
-            OutlinedButton.icon(
-              onPressed: downloadCv,
-              icon: const Icon(Icons.download_rounded, size: 18),
-              label: const Text('Download CV'),
-            ),
-            OutlinedButton.icon(
-              onPressed: onContact,
-              style: OutlinedButton.styleFrom(
-                side: BorderSide(color: Palette.teal.withValues(alpha: 0.45)),
-                foregroundColor: Palette.cyan,
+        SelectionContainer.disabled(
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              GradientCtaButton(
+                label: 'Explore Projects',
+                icon: Icons.arrow_downward_rounded,
+                onPressed: onProjects,
               ),
-              icon: const Icon(Icons.mail_outline_rounded, size: 18),
-              label: const Text('Hire / Contact'),
-            ),
-          ],
+              OutlinedButton.icon(
+                onPressed: downloadCv,
+                icon: const Icon(Icons.download_rounded, size: 18),
+                label: const Text('Download CV'),
+              ),
+              OutlinedButton.icon(
+                onPressed: onContact,
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: Palette.teal.withValues(alpha: 0.45)),
+                  foregroundColor: Palette.cyan,
+                ),
+                icon: const Icon(Icons.mail_outline_rounded, size: 18),
+                label: const Text('Hire / Contact'),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 26),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            _SocialChip(
-              icon: Icons.code_rounded,
-              label: 'GitHub',
-              onTap: () => openLink(githubUrl),
-            ),
-            _SocialChip(
-              icon: Icons.work_outline_rounded,
-              label: 'LinkedIn',
-              onTap: () => openLink(linkedinUrl),
-            ),
-            _SocialChip(
-              icon: Icons.location_on_outlined,
-              label: 'Dhaka, BD · Remote Ready',
-              onTap: onContact,
-            ),
-          ],
+        SelectionContainer.disabled(
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              _SocialChip(
+                icon: Icons.code_rounded,
+                label: 'GitHub',
+                onTap: () => openLink(githubUrl),
+              ),
+              _SocialChip(
+                icon: Icons.work_outline_rounded,
+                label: 'LinkedIn',
+                onTap: () => openLink(linkedinUrl),
+              ),
+              _SocialChip(
+                icon: Icons.location_on_outlined,
+                label: 'Dhaka, BD · Remote Ready',
+                onTap: onContact,
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -670,13 +674,13 @@ class _HeroPhoneShowcase extends StatelessWidget {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Text(
-                                        'Focus IT Farm',
+                                        'Open to Opportunities',
                                         style: AppText.ui(12.5,
                                             w: FontWeight.w700),
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                       Text(
-                                        'Software Engineer · Flutter',
+                                        'Flutter & Flame Engineer',
                                         style: AppText.mono(10,
                                             color: Palette.inkSoft),
                                         overflow: TextOverflow.ellipsis,
@@ -983,13 +987,15 @@ class _SocialChipState extends State<_SocialChip> {
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
+    return SelectionContainer.disabled(
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onTap,
+          child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
           decoration: BoxDecoration(
@@ -1024,6 +1030,7 @@ class _SocialChipState extends State<_SocialChip> {
               ),
             ],
           ),
+        ),
         ),
       ),
     );
@@ -1482,17 +1489,19 @@ class _ProjectsSectionState extends State<ProjectsSection> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Interactive filter pills
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (final f in ProjectFilter.values)
-                _FilterChipPill(
-                  label: f.label,
-                  selected: _filter == f,
-                  onTap: () => setState(() => _filter = f),
-                ),
-            ],
+          SelectionContainer.disabled(
+            child: Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                for (final f in ProjectFilter.values)
+                  _FilterChipPill(
+                    label: f.label,
+                    selected: _filter == f,
+                    onTap: () => setState(() => _filter = f),
+                  ),
+              ],
+            ),
           ),
           const SizedBox(height: 32),
           AnimatedSwitcher(
@@ -1546,13 +1555,15 @@ class _FilterChipPillState extends State<_FilterChipPill> {
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
+    return SelectionContainer.disabled(
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onTap,
+          child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
           decoration: BoxDecoration(
@@ -1584,6 +1595,7 @@ class _FilterChipPillState extends State<_FilterChipPill> {
               w: widget.selected ? FontWeight.w700 : FontWeight.w500,
             ),
           ),
+        ),
         ),
       ),
     );
@@ -1779,31 +1791,33 @@ class ProjectCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 20),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              for (final link in project.links)
-                OutlinedButton.icon(
-                  onPressed: () => openLink(link.url),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18, vertical: 13),
-                    foregroundColor: Palette.ink,
-                    side: BorderSide(
-                      color: project.accent.withValues(alpha: 0.55),
+          SelectionContainer.disabled(
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final link in project.links)
+                  OutlinedButton.icon(
+                    onPressed: () => openLink(link.url),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 13),
+                      foregroundColor: Palette.ink,
+                      side: BorderSide(
+                        color: project.accent.withValues(alpha: 0.55),
+                      ),
                     ),
+                    icon: Icon(
+                      project.isPlayStore
+                          ? Icons.shop_rounded
+                          : Icons.apple_rounded,
+                      size: 18,
+                      color: project.accent,
+                    ),
+                    label: Text('View on ${link.label}'),
                   ),
-                  icon: Icon(
-                    project.isPlayStore
-                        ? Icons.shop_rounded
-                        : Icons.apple_rounded,
-                    size: 18,
-                    color: project.accent,
-                  ),
-                  label: Text('View on ${link.label}'),
-                ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -2118,11 +2132,13 @@ class _PackageShowcaseCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                IconButton(
-                  tooltip: 'Copy install command',
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => _copyInstall(context),
-                  icon: Icon(Icons.copy_rounded, size: 17, color: pkg.accent),
+                SelectionContainer.disabled(
+                  child: IconButton(
+                    tooltip: 'Copy install command',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => _copyInstall(context),
+                    icon: Icon(Icons.copy_rounded, size: 17, color: pkg.accent),
+                  ),
                 ),
               ],
             ),
@@ -2173,27 +2189,29 @@ class _PackageShowcaseCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 22),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              GradientCtaButton(
-                label: 'View on pub.dev',
-                icon: Icons.inventory_2_rounded,
-                onPressed: () => openLink(pkg.pubDevUrl),
-              ),
-              OutlinedButton.icon(
-                onPressed: () => openLink(pkg.githubUrl),
-                style: OutlinedButton.styleFrom(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
-                  foregroundColor: Palette.ink,
-                  side: BorderSide(color: pkg.accent.withValues(alpha: 0.55)),
+          SelectionContainer.disabled(
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                GradientCtaButton(
+                  label: 'View on pub.dev',
+                  icon: Icons.inventory_2_rounded,
+                  onPressed: () => openLink(pkg.pubDevUrl),
                 ),
-                icon: Icon(Icons.code_rounded, size: 18, color: pkg.accent),
-                label: const Text('GitHub Repo'),
-              ),
-            ],
+                OutlinedButton.icon(
+                  onPressed: () => openLink(pkg.githubUrl),
+                  style: OutlinedButton.styleFrom(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+                    foregroundColor: Palette.ink,
+                    side: BorderSide(color: pkg.accent.withValues(alpha: 0.55)),
+                  ),
+                  icon: Icon(Icons.code_rounded, size: 18, color: pkg.accent),
+                  label: const Text('GitHub Repo'),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -2431,16 +2449,18 @@ class _EducationCard extends StatelessWidget {
           ),
           if (item.linkUrl != null) ...[
             const SizedBox(height: 18),
-            OutlinedButton.icon(
-              onPressed: () => openLink(item.linkUrl!),
-              style: OutlinedButton.styleFrom(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                foregroundColor: Palette.amberLight,
-                side: BorderSide(color: Palette.amber.withValues(alpha: 0.5)),
+            SelectionContainer.disabled(
+              child: OutlinedButton.icon(
+                onPressed: () => openLink(item.linkUrl!),
+                style: OutlinedButton.styleFrom(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  foregroundColor: Palette.amberLight,
+                  side: BorderSide(color: Palette.amber.withValues(alpha: 0.5)),
+                ),
+                icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                label: Text(item.linkLabel ?? 'View'),
               ),
-              icon: const Icon(Icons.open_in_new_rounded, size: 17),
-              label: Text(item.linkLabel ?? 'View'),
             ),
           ],
         ],
@@ -2555,22 +2575,24 @@ class ContactSection extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
-                    children: [
-                      GradientCtaButton(
-                        label: 'Email Me',
-                        icon: Icons.send_rounded,
-                        gradient: Palette.amberGradient,
-                        onPressed: () => openLink('mailto:$email'),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: downloadCv,
-                        icon: const Icon(Icons.download_rounded, size: 18),
-                        label: const Text('Download CV'),
-                      ),
-                    ],
+                  SelectionContainer.disabled(
+                    child: Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        GradientCtaButton(
+                          label: 'Email Me',
+                          icon: Icons.send_rounded,
+                          gradient: Palette.amberGradient,
+                          onPressed: () => openLink('mailto:$email'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: downloadCv,
+                          icon: const Icon(Icons.download_rounded, size: 18),
+                          label: const Text('Download CV'),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

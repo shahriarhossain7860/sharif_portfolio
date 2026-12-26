@@ -972,7 +972,13 @@ class _HoverLiftCardState extends State<HoverLiftCard> {
     );
 
     if (widget.onTap == null) return card;
-    return GestureDetector(onTap: widget.onTap, child: card);
+    return SelectionContainer.disabled(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        child: card,
+      ),
+    );
   }
 }
 

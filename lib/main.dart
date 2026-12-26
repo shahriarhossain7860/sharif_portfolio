@@ -127,18 +127,19 @@ class _PortfolioPageState extends State<PortfolioPage> {
           Positioned.fill(
             child: AmbientMeshBackground(scrollOffset: _scrollOffset),
           ),
-          // Main page content
-          SelectionArea(
-            child: Column(
-              children: [
-                NavBar(
-                  onNavigate: _go,
-                  onTop: _top,
-                  onMenu: () => _scaffoldKey.currentState?.openEndDrawer(),
-                  activeSection: _activeSection,
-                  scrollProgress: _scrollProgress,
-                ),
-                Expanded(
+          // Main page content (NavBar kept outside SelectionArea so clicks never
+          // compete with text selection on macOS / Safari)
+          Column(
+            children: [
+              NavBar(
+                onNavigate: _go,
+                onTop: _top,
+                onMenu: () => _scaffoldKey.currentState?.openEndDrawer(),
+                activeSection: _activeSection,
+                scrollProgress: _scrollProgress,
+              ),
+              Expanded(
+                child: SelectionArea(
                   child: SingleChildScrollView(
                     controller: _scroll,
                     child: Column(
@@ -180,8 +181,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           // Floating back-to-top button
           Positioned(

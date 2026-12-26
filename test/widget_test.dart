@@ -44,6 +44,7 @@ void main() {
 
     // Experience roles from updated CV
     expect(find.text('Focus IT Farm'), findsWidgets);
+    expect(find.text('Oct 2026 – Dec 2026'), findsOneWidget);
     expect(find.text('Anirix Studio'), findsOneWidget);
     expect(find.text('Softvence Agency'), findsOneWidget);
 

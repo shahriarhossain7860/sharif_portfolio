@@ -120,8 +120,13 @@ const aboutFacts = <AboutFact>[
   ),
   AboutFact(
     icon: Icons.business_center_outlined,
-    label: 'Current Role',
-    value: 'Software Engineer at Focus IT Farm (Building Babol Bird Shoter)',
+    label: 'Latest Role',
+    value: 'Software Engineer at Focus IT Farm (Built Babol Bird Shoter)',
+  ),
+  AboutFact(
+    icon: Icons.inventory_2_outlined,
+    label: 'Open Source',
+    value: 'Published realtime_orchestrator (v0.1.1) on pub.dev',
   ),
   AboutFact(
     icon: Icons.public_rounded,
@@ -170,12 +175,11 @@ const jobs = <Job>[
     role: 'Software Engineer',
     company: 'Focus IT Farm',
     place: 'Dhaka, Bangladesh',
-    period: 'Nov 2026 – Present',
-    isCurrent: true,
-    badge: 'Current Role',
+    period: 'Oct 2026 – Dec 2026',
+    badge: 'Flutter & Flame',
     points: [
-      'Developing Babol Bird Shoter, a Flutter bubble shooter game published on the Google Play Store.',
-      'Implementing game screens, level progression, and level designs using Flame.',
+      'Developed Babol Bird Shoter, a Flutter bubble shooter game published on the Google Play Store.',
+      'Implemented game screens, level progression, and level designs using Flame.',
     ],
     tags: ['Flutter', 'Flame', 'Game Architecture', 'Google Play'],
   ),
